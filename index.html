@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KenKen 素養大冒險 — 100 題全科神探挑戰</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="btn-home" role="button" tabindex="0" title="回到偵探社大廳">
+        <span class="brand-icon">🕵️‍♂️</span>
+        <div>
+          <h1 class="brand-title">KenKen 素養大冒險</h1>
+          <p class="brand-sub">100 題全科神探挑戰・陽光書房偵探社</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <button id="btn-hint-toggle" class="pill-btn active" type="button" title="切換是否顯示可點擊關鍵詞的底線提示">
+          🌱 提示底線：開
+        </button>
+        <button id="btn-sound-toggle" class="pill-btn active" type="button" title="開關遊戲合成音效">
+          🔊 音效：開
+        </button>
+        <div class="rank-pill" id="rank-display">Lv.1 見習小神探・0 XP</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ========== 大廳視圖 ========== -->
+    <section id="view-lobby" class="view">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <div class="hero-badge">☀️ 歡迎來到 KenKen 的陽光書房偵探社！</div>
+          <h2>先抓關鍵詞、再刪錯誤項，破解 100 道跨科素養題！</h2>
+          <p>
+            涵蓋國語文、數學幾何、自然探究、社會生活與艾法英語×科普。答題前點選題目或短文中的
+            <strong>轉折詞、否定字與關鍵線索</strong>，立刻獲得 <strong>+5 偵探加分</strong>！
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-num" id="stat-mastered">0</span>
+            <span class="stat-label">已破解題數 / 100</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="stat-starred">0</span>
+            <span class="stat-label">⭐ 星號待複習</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="stat-streak">0</span>
+            <span class="stat-label">🔥 最高連勝</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 五科熟練度與篩選 -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>📚 選擇出任務科目（五科熟練度）</h3>
+          <span class="panel-tip">點選任一科目卡片，即可限定該科出題</span>
+        </div>
+        <div class="subject-grid" id="subject-grid"></div>
+      </div>
+
+      <!-- 四大模式 -->
+      <div class="mode-grid">
+        <button class="mode-card mode-primary" id="btn-mode-micro" type="button">
+          <div class="mode-icon">🎯</div>
+          <div class="mode-body">
+            <h3>10 題微任務闖關</h3>
+            <p>專為黃金專注力設計！從所選科目抽出 10 題素養任務，附偵探抓關鍵詞加分與刪去法小幫手。</p>
+            <span class="mode-cta">開始 10 題挑戰 →</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-warning" id="btn-mode-reverse" type="button">
+          <div class="mode-icon">⚠️</div>
+          <div class="mode-body">
+            <h3>反向陷阱特訓營</h3>
+            <p>專攻「不是、不能、沒有、錯誤、無法、NOT」反向否定題！訓練一眼抓出陷阱不粗心。</p>
+            <span class="mode-cta" id="reverse-count-label">挑戰 20 題反向陷阱 →</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-star" id="btn-mode-starred" type="button">
+          <div class="mode-icon">⭐</div>
+          <div class="mode-body">
+            <h3>易錯星號特訓</h3>
+            <p>自動收錄答錯或手動加星號的題目，考前集中火力複習弱點，破關後可取消星號。</p>
+            <span class="mode-cta" id="starred-count-label">目前 0 題待複習 →</span>
+          </div>
+        </button>
+
+        <button class="mode-card mode-atlas" id="btn-mode-atlas" type="button">
+          <div class="mode-icon">📖</div>
+          <div class="mode-body">
+            <h3>100 題素養圖鑑</h3>
+            <p>自由搜尋與瀏覽全部 100 道題目、表格、解答與家長陪練提示，支援分類篩選。</p>
+            <span class="mode-cta">翻開神探圖鑑 →</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="footer-actions">
+        <button id="btn-reset-progress" class="ghost-btn" type="button">🗑️ 重置遊戲存檔進度</button>
+      </div>
+    </section>
+
+    <!-- ========== 闖關答題視圖 ========== -->
+    <section id="view-quiz" class="view hidden">
+      <div class="quiz-header">
+        <button id="btn-back-lobby" class="ghost-btn" type="button">← 返回大廳</button>
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-meta">
+            <span id="quiz-mode-badge" class="badge">10 題微任務</span>
+            <span id="quiz-counter">第 1 / 10 題</span>
+            <span id="quiz-score-live">本局積分：0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <article class="question-card" id="question-card">
+        <div class="q-meta-row">
+          <div class="q-tags">
+            <span class="tag tag-subject" id="q-subject-tag">國語文</span>
+            <span class="tag tag-unit" id="q-unit-tag">第九課</span>
+            <span class="tag tag-reverse hidden" id="q-reverse-tag">⚠️ 反向否定陷阱題</span>
+          </div>
+          <div class="q-tools">
+            <button id="btn-speak" class="tool-btn" type="button" title="語音朗讀題目">🔊 朗讀</button>
+            <button id="btn-star-current" class="tool-btn" type="button" title="加入或移除星號複習">☆ 收藏</button>
+          </div>
+        </div>
+
+        <div class="detective-bar" id="detective-bar">
+          <span>🔍 <strong>偵探任務</strong>：點選題目或短文裡的關鍵線索詞可獲得 <strong>+5 加分</strong>！</span>
+          <span class="detective-status" id="detective-status">已找到 0 / 0 個線索</span>
+        </div>
+
+        <div id="q-passage" class="q-passage hidden"></div>
+        <h2 id="q-stem" class="q-stem"></h2>
+
+        <!-- 單欄防跳行選項 -->
+        <div class="options-list" id="options-list"></div>
+
+        <!-- 解析回饋區 -->
+        <div id="feedback-box" class="feedback-box hidden">
+          <div class="feedback-title" id="feedback-title"></div>
+          <p class="feedback-exp" id="feedback-exp"></p>
+          <div class="parent-tip" id="feedback-tip"></div>
+          <div class="feedback-actions">
+            <button id="btn-next-q" class="primary-btn" type="button">下一題 →</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== 結算視圖 ========== -->
+    <section id="view-result" class="view hidden">
+      <div class="result-card">
+        <div class="result-emoji" id="result-emoji">🏆</div>
+        <h2 id="result-title">任務完成！</h2>
+        <p id="result-subtitle" class="result-sub"></p>
+        <div class="result-stats">
+          <div class="r-stat">
+            <span class="r-num" id="res-correct">0 / 10</span>
+            <span class="r-label">答對題數</span>
+          </div>
+          <div class="r-stat">
+            <span class="r-num" id="res-clue-bonus">+0</span>
+            <span class="r-label">🔍 關鍵詞加分</span>
+          </div>
+          <div class="r-stat">
+            <span class="r-num" id="res-total-xp">+0 XP</span>
+            <span class="r-label">獲得總經驗值</span>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-retry-mode" class="primary-btn" type="button">🔄 再挑戰一輪</button>
+          <button id="btn-result-home" class="secondary-btn" type="button">🏠 回到偵探社大廳</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 100 題素養圖鑑視圖 ========== -->
+    <section id="view-atlas" class="view hidden">
+      <div class="atlas-header">
+        <button id="btn-atlas-back" class="ghost-btn" type="button">← 返回大廳</button>
+        <h2>📖 100 題素養圖鑑</h2>
+      </div>
+      <div class="atlas-filters">
+        <input type="search" id="atlas-search" class="search-input" placeholder="搜尋關鍵字、單元、單字或題號（例如：三角板、風向、examined）..." />
+        <select id="atlas-subject" class="select-input">
+          <option value="all">全部科目（100 題）</option>
+          <option value="chinese">國語文（20 題）</option>
+          <option value="math">數學幾何（20 題）</option>
+          <option value="science">自然探究（20 題）</option>
+          <option value="social">社會生活（20 題）</option>
+          <option value="english">艾法英語×科普（20 題）</option>
+        </select>
+        <select id="atlas-filter-type" class="select-input">
+          <option value="all">全部題型</option>
+          <option value="reverse">⚠️ 只看反向否定題</option>
+          <option value="starred">⭐ 只看星號收藏</option>
+          <option value="unmastered">🌱 只看尚未破解</option>
+        </select>
+      </div>
+      <p class="atlas-count" id="atlas-count">顯示 100 題</p>
+      <div class="atlas-list" id="atlas-list"></div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+<!-- KenKen Literacy Adventure v1.0 -->
