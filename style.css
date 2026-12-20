@@ -741,4 +741,32 @@ body.hints-on .kw-token:not(.found) {
   .option-btn { font-size: 1rem; padding: 12px; }
   .elim-btn { width: 62px; font-size: 0.78rem; }
 }
-/* KenKen Literacy Adventure v1.0 */
+
+/* SVG Visual Diagrams (Math Geometry & Science Experiments) */
+.q-diagram {
+  background: #fffdf8;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 14px;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.q-diagram svg,
+.svg-diagram {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+
+/* v3 Enhanced Reading Passage Typography */
+.q-passage {
+  line-height: 1.85;
+  letter-spacing: 0.015em;
+  color: #2f2c27;
+}
+
+/* KenKen Literacy Adventure v3.0 (Full Reading Passages + 40 SVG Diagrams) */

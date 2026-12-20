@@ -322,6 +322,15 @@
 
     updateStarBtn(q.id);
 
+    const diagramEl = document.getElementById("q-diagram");
+    if (q.diagram) {
+      diagramEl.innerHTML = q.diagram;
+      diagramEl.classList.remove("hidden");
+    } else {
+      diagramEl.innerHTML = "";
+      diagramEl.classList.add("hidden");
+    }
+
     const kwCounter = { count: 0 };
     const passageEl = document.getElementById("q-passage");
     if (q.passage) {
@@ -486,6 +495,7 @@
             ${isStarred ? "⭐ 已收藏" : "☆ 收藏"}
           </button>
         </div>
+        ${q.diagram ? `<div class="q-diagram">${q.diagram}</div>` : ""}
         ${q.passage ? `<div class="q-passage">${q.passage.replace(/\[\[([^\]]+)\]\]/g, "<strong>$1</strong>")}</div>` : ""}
         <div class="atlas-q">${q.question.replace(/\[\[([^\]]+)\]\]/g, "<strong>$1</strong>")}</div>
         <div class="atlas-ans">
@@ -568,4 +578,4 @@
   // Boot
   renderLobby();
 })();
-// KenKen Literacy Adventure v1.0
+// KenKen Literacy Adventure v3.0 (Full Reading Passages + 40 SVG Diagrams)
